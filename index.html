@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salawudeen Sakiru — Full-Stack Developer & Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & ROOT ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0F2744;
+    --navy2:  #1A3A5C;
+    --teal:   #0D9E8A;
+    --teal2:  #0BB89F;
+    --gold:   #C9952A;
+    --cream:  #F8F5F0;
+    --white:  #FFFFFF;
+    --gray1:  #F0F4F8;
+    --gray2:  #CBD5E1;
+    --gray3:  #64748B;
+    --text:   #1E293B;
+    --serif:  'DM Serif Display', Georgia, serif;
+    --sans:   'DM Sans', system-ui, sans-serif;
+    --mono:   'JetBrains Mono', monospace;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(15,39,68,0.10);
+    --shadow-lg: 0 12px 48px rgba(15,39,68,0.16);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,39,68,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(13,158,138,0.20);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray2);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--gray2); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(13,158,138,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13,158,138,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,158,138,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,149,42,0.08) 0%, transparent 70%);
+    bottom: -50px; left: 10%;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(13,158,138,0.15);
+    border: 1px solid rgba(13,158,138,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-name em { color: var(--teal); font-style: normal; }
+
+  .hero-title {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--gray2);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-title strong { color: var(--teal2); font-weight: 600; }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(203,213,225,0.85);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 8px;
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; transition: all 0.25s; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--teal); color: var(--white);
+    box-shadow: 0 4px 20px rgba(13,158,138,0.35);
+  }
+  .btn-primary:hover { background: var(--teal2); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(13,158,138,0.45); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.25);
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08);
+    opacity: 0; animation: fadeUp 0.7s 1s forwards;
+  }
+  .stat-num {
+    font-family: var(--serif); font-size: 2.2rem;
+    color: var(--teal); line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--gray3); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--mono); font-size: 0.75rem;
+    color: var(--teal); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--teal);
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--navy); line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 1rem; color: var(--gray3); max-width: 560px; margin-bottom: 3.5rem; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-card {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle at top right, rgba(13,158,138,0.2), transparent 70%);
+  }
+  .about-card-name {
+    font-family: var(--serif); font-size: 1.8rem;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .about-card-title { color: var(--teal); font-size: 0.9rem; font-weight: 500; margin-bottom: 1.5rem; }
+  .about-info-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    margin-bottom: 0.9rem;
+  }
+  .about-info-icon { color: var(--teal); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+  .about-info-text { color: var(--gray2); font-size: 0.9rem; line-height: 1.5; }
+  .about-info-text strong { color: var(--white); }
+
+  .about-links { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+  .about-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(13,158,138,0.15); border: 1px solid rgba(13,158,138,0.3);
+    color: var(--teal); border-radius: 8px;
+    padding: 8px 14px; font-size: 0.8rem; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .about-link:hover { background: var(--teal); color: var(--white); border-color: var(--teal); }
+
+  .about-text p { color: var(--gray3); line-height: 1.8; margin-bottom: 1.25rem; font-size: 0.975rem; }
+  .about-text p strong { color: var(--navy); }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.3s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(13,158,138,0.2); }
+  .skill-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; }
+  .skill-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+  }
+  .skill-card-title { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    background: var(--gray1); color: var(--text);
+    border-radius: 6px; padding: 4px 10px;
+    font-size: 0.78rem; font-family: var(--mono);
+    font-weight: 500; border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { background: rgba(13,158,138,0.1); border-color: var(--teal); color: var(--teal); }
+  .skill-tag.highlight { background: rgba(13,158,138,0.12); color: var(--teal); border-color: rgba(13,158,138,0.25); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; }
+  .project-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: all 0.3s;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--teal); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-card.featured { grid-column: span 2; background: var(--navy); }
+  .project-card.featured .project-name { color: var(--white); }
+  .project-card.featured .project-desc { color: var(--gray2); }
+  .project-card.featured .project-badge { background: rgba(13,158,138,0.2); color: var(--teal); }
+  .project-card.featured .tech-tag { background: rgba(255,255,255,0.08); color: var(--gray2); }
+  .project-card.featured::before { background: var(--teal); }
+
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .project-badge {
+    background: rgba(13,158,138,0.1); color: var(--teal);
+    border-radius: 6px; padding: 3px 10px;
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .project-badge.live { background: rgba(34,197,94,0.12); color: #16a34a; }
+  .project-badge.ml { background: rgba(201,149,42,0.12); color: var(--gold); }
+
+  .project-links { display: flex; gap: 8px; }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--gray3); text-decoration: none;
+    font-size: 0.78rem; font-weight: 500;
+    padding: 4px 10px; border-radius: 6px;
+    border: 1px solid var(--gray2);
+    transition: all 0.2s;
+  }
+  .project-link:hover { color: var(--teal); border-color: var(--teal); }
+  .project-card.featured .project-link { border-color: rgba(255,255,255,0.15); color: var(--gray2); }
+  .project-card.featured .project-link:hover { color: var(--teal); border-color: var(--teal); }
+
+  .project-name {
+    font-family: var(--serif); font-size: 1.3rem;
+    color: var(--navy); margin-bottom: 0.75rem; line-height: 1.2;
+  }
+  .project-desc { color: var(--gray3); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.25rem; flex: 1; }
+  .project-features { list-style: none; margin-bottom: 1.25rem; }
+  .project-features li {
+    font-size: 0.85rem; color: var(--gray3); padding: 3px 0;
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .project-features li::before { content: '▸'; color: var(--teal); flex-shrink: 0; }
+  .project-card.featured .project-features li { color: var(--gray2); }
+
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tech-tag {
+    background: var(--white); color: var(--gray3);
+    border-radius: 6px; padding: 3px 10px;
+    font-size: 0.75rem; font-family: var(--mono);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--cream); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 7px; top: 8px; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute; left: -2rem; top: 6px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--white); border: 2.5px solid var(--teal);
+    transition: all 0.3s;
+  }
+  .timeline-item:hover .timeline-dot { background: var(--teal); transform: scale(1.2); }
+
+  .timeline-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 1.75rem; border: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.3s;
+  }
+  .timeline-card:hover { box-shadow: var(--shadow); border-color: rgba(13,158,138,0.15); }
+
+  .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .timeline-role { font-weight: 700; font-size: 1rem; color: var(--navy); }
+  .timeline-period {
+    font-family: var(--mono); font-size: 0.75rem;
+    color: var(--teal); background: rgba(13,158,138,0.08);
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .timeline-org { font-size: 0.875rem; color: var(--teal); font-weight: 500; margin-bottom: 0.75rem; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.875rem; color: var(--gray3); padding: 3px 0;
+    display: flex; gap: 8px;
+  }
+  .timeline-bullets li::before { content: '▸'; color: var(--teal); flex-shrink: 0; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--white); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .edu-card {
+    background: var(--navy); border-radius: 16px; padding: 2rem;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(13,158,138,0.15);
+    transition: all 0.3s;
+  }
+  .edu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .edu-card::before {
+    content: '';
+    position: absolute; bottom: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle at bottom right, rgba(13,158,138,0.18), transparent 70%);
+  }
+  .edu-degree-level {
+    font-family: var(--mono); font-size: 0.7rem;
+    color: var(--teal); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .edu-degree { font-family: var(--serif); font-size: 1.3rem; color: var(--white); margin-bottom: 0.3rem; line-height: 1.2; }
+  .edu-field { color: var(--teal); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.75rem; }
+  .edu-school { color: var(--gray2); font-size: 0.875rem; margin-bottom: 0.3rem; }
+  .edu-period { font-family: var(--mono); font-size: 0.8rem; color: var(--gray3); }
+  .edu-gpa {
+    display: inline-block; margin-top: 1rem;
+    background: rgba(13,158,138,0.15); border: 1px solid rgba(13,158,138,0.3);
+    color: var(--teal); border-radius: 8px; padding: 6px 14px;
+    font-size: 0.82rem; font-weight: 600;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-sub { color: var(--gray2); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 1.1rem 1.4rem;
+    text-decoration: none; transition: all 0.25s;
+  }
+  .contact-item:hover { background: rgba(13,158,138,0.12); border-color: rgba(13,158,138,0.3); transform: translateX(6px); }
+  .contact-item-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: rgba(13,158,138,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-label { font-size: 0.75rem; color: var(--gray3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .contact-item-value { color: var(--white); font-weight: 500; font-size: 0.95rem; margin-top: 2px; }
+
+  .contact-message { }
+  .contact-message h3 { font-family: var(--serif); font-size: 1.8rem; color: var(--white); margin-bottom: 1rem; }
+  .contact-message p { color: var(--gray2); line-height: 1.8; font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .contact-sites { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .contact-site {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--teal); text-decoration: none;
+    border: 1px solid rgba(13,158,138,0.3);
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 0.82rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .contact-site:hover { background: rgba(13,158,138,0.15); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080F1A;
+    text-align: center; padding: 2rem 5%;
+    color: var(--gray3); font-size: 0.82rem;
+  }
+  footer a { color: var(--teal); text-decoration: none; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE NAV ── */
+  @media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links {
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--navy); flex-direction: column;
+      padding: 1.5rem 5%; gap: 1.25rem;
+      transform: translateY(-120%); transition: transform 0.3s;
+      border-bottom: 1px solid rgba(13,158,138,0.2);
+    }
+    .nav-links.open { transform: translateY(0); }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .project-card.featured { grid-column: span 1; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 500px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>.</span>Sakiru</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for remote & on-site opportunities</div>
+    <h1 class="hero-name">Salawudeen<br><em>Olanrewaju</em> Sakiru</h1>
+    <p class="hero-title">
+      <strong>Full-Stack Developer</strong> &amp; Software Engineer &nbsp;|&nbsp;
+      IT Lecturer &nbsp;|&nbsp; Systems Builder
+    </p>
+    <p class="hero-desc">
+      I build production-grade web systems that real institutions and businesses depend on —
+      from a 68-file School ERP serving St. Stephen Institute to live e-commerce platforms across The Gambia.
+      M.Sc. Software Engineering. 9+ years of experience. Based in Busumbala, The Gambia.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Work ↓</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Websites Deployed</div>
+      </div>
+      <div>
+        <div class="stat-num">68</div>
+        <div class="stat-label">File ERP System</div>
+      </div>
+      <div>
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">M.Sc.</div>
+        <div class="stat-label">Software Engineering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="about-card-name">Salawudeen Sakiru</div>
+        <div class="about-card-title">Full-Stack Developer &amp; Software Engineering Lecturer</div>
+        <div class="about-info-row">
+          <span class="about-info-icon">📍</span>
+          <span class="about-info-text"><strong>Busumbala, Kombo Silla</strong> — The Gambia</span>
+        </div>
+        <div class="about-info-row">
+          <span class="about-info-icon">🎓</span>
+          <span class="about-info-text"><strong>Lecturer</strong> — St. Stephen Institute of Technology, Management, Professional and Technical Studies</span>
+        </div>
+        <div class="about-info-row">
+          <span class="about-info-icon">🌍</span>
+          <span class="about-info-text">Nigerian national based in The Gambia</span>
+        </div>
+        <div class="about-info-row">
+          <span class="about-info-icon">🤖</span>
+          <span class="about-info-text">Currently mastering <strong>Machine Learning &amp; AI Engineering</strong></span>
+        </div>
+        <div class="about-info-row">
+          <span class="about-info-icon">📞</span>
+          <span class="about-info-text"><strong>+220 3817485</strong> &nbsp;/&nbsp; +220 6757710</span>
+        </div>
+        <div class="about-links">
+          <a href="https://github.com/mouglobalenterprise-maker" target="_blank" class="about-link">⌥ GitHub</a>
+          <a href="https://www.linkedin.com/in/olanrewaju-salawudeen-370025199" target="_blank" class="about-link">in LinkedIn</a>
+          <a href="mailto:salawu152@gmail.com" class="about-link">✉ Email</a>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Builder. Teacher.<br>Problem Solver.</h2>
+        <p>I don't just write code — I build and maintain entire digital infrastructures that real people depend on every day. My flagship system, <strong>EduManage Pro</strong>, is a 68-file School ERP live at St. Stephen Institute managing students, staff, fees, attendance, and academic records.</p>
+        <p>I hold an <strong>M.Sc. in Software Engineering</strong> from Bahcesehir Cyprus University and a <strong>B.Sc. in Computer Science (Second Class Upper, GPA 3.49)</strong> from the University of Benin, Nigeria. I combine that academic depth with practical delivery — over 15 commercial systems and websites built and deployed across West Africa.</p>
+        <p>I also use <strong>AI tools daily</strong> — Claude, ChatGPT, and GitHub Copilot — to accelerate development, improve code quality, and solve complex problems faster. I'm currently building a structured ML/AI engineering portfolio targeting predictive analytics and business intelligence applications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label reveal">What I Work With</div>
+    <h2 class="section-title reveal">Core Technical Skills</h2>
+    <p class="section-sub reveal">Proven across production systems — not just side projects.</p>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon" style="background:rgba(13,158,138,0.1)">💻</div>
+          <div class="skill-card-title">Languages</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">PHP 8.x</span>
+          <span class="skill-tag highlight">Python</span>
+          <span class="skill-tag highlight">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Visual Basic</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon" style="background:rgba(59,130,246,0.1)">🎨</div>
+          <div class="skill-card-title">Frontend</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">HTML5</span>
+          <span class="skill-tag highlight">CSS3</span>
+          <span class="skill-tag highlight">Vanilla JS</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">AJAX</span>
+          <span class="skill-tag">Responsive Design</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon" style="background:rgba(168,85,247,0.1)">🗄️</div>
+          <div class="skill-card-title">Backend & Databases</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">MySQL</span>
+          <span class="skill-tag highlight">MariaDB</span>
+          <span class="skill-tag">Prisma ORM</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">RBAC</span>
+          <span class="skill-tag">Apache / LAMP</span>
+          <span class="skill-tag">phpMyAdmin</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon" style="background:rgba(201,149,42,0.1)">🤖</div>
+          <div class="skill-card-title">ML / Data Science & AI Tools</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">NumPy</span>
+          <span class="skill-tag highlight">Pandas</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag highlight">Claude AI</span>
+          <span class="skill-tag highlight">ChatGPT</span>
+          <span class="skill-tag">GitHub Copilot</span>
+          <span class="skill-tag">Prompt Engineering</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon" style="background:rgba(239,68,68,0.1)">🛠️</div>
+          <div class="skill-card-title">Tools & Platforms</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">XAMPP</span>
+          <span class="skill-tag">WordPress</span>
+          <span class="skill-tag">WooCommerce</span>
+          <span class="skill-tag">cPanel</span>
+          <span class="skill-tag">GitHub Pages</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon" style="background:rgba(16,185,129,0.1)">🎓</div>
+          <div class="skill-card-title">Teaching & Leadership</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Curriculum Design</span>
+          <span class="skill-tag">Student Mentoring</span>
+          <span class="skill-tag">Lab Facilitation</span>
+          <span class="skill-tag">Client Communication</span>
+          <span class="skill-tag">Project Leadership</span>
+          <span class="skill-tag">Technical Writing</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label reveal">What I've Built</div>
+    <h2 class="section-title reveal">Featured Projects</h2>
+    <p class="section-sub reveal">Production systems, live deployments, and real users — not just demos.</p>
+    <div class="projects-grid">
+
+      <!-- FEATURED: EduManage Pro -->
+      <div class="project-card featured reveal">
+        <div class="project-top">
+          <span class="project-badge live">🟢 Live in Production</span>
+          <div class="project-links">
+            <a href="https://ststepheninstitute.com/portal/" target="_blank" class="project-link">↗ Live Portal</a>
+            <a href="https://github.com/mouglobalenterprise-maker/SCHOOL-ERP" target="_blank" class="project-link">⌥ GitHub</a>
+          </div>
+        </div>
+        <h3 class="project-name">EduManage Pro — Complete School ERP System</h3>
+        <p class="project-desc">My flagship system. A 68-file, role-based School Enterprise Resource Planning platform built entirely from scratch and deployed at St. Stephen Institute of Technology. Four role dashboards, full academic management, and a live JSON API — all running in production serving real students and staff.</p>
+        <ul class="project-features">
+          <li>Student & teacher management, attendance, results with auto-grade calculation</li>
+          <li>Fee collection with receipt generation, WhatsApp parent notifications (free wa.me)</li>
+          <li>Printable report cards, visual timetable editor, analytics dashboard with charts</li>
+          <li>AI content detection layer, bulk CSV import/export, database backup & restore</li>
+          <li>4 role dashboards: Admin, Teacher, Student, Secretary with strict RBAC</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">PHP 8.x</span>
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">AJAX</span>
+          <span class="tech-tag">CSS3</span>
+          <span class="tech-tag">REST API</span>
+        </div>
+      </div>
+
+      <!-- St Stephen Website -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <span class="project-badge live">🟢 Live</span>
+          <div class="project-links">
+            <a href="https://www.ststepheninstitute.com" target="_blank" class="project-link">↗ Visit</a>
+          </div>
+        </div>
+        <h3 class="project-name">St. Stephen Institute — Official Website</h3>
+        <p class="project-desc">Designed and built the complete official website for an NAQAA-accredited institution with 500,000+ graduates. Integrated EduManage Pro ERP portal directly into the platform.</p>
+        <ul class="project-features">
+          <li>Full multi-page site: Home, About, Courses, Admissions, Contact</li>
+          <li>ERP portal integration at /portal/</li>
+          <li>Ongoing maintenance, database admin & content updates</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span>
+        </div>
+      </div>
+
+      <!-- Jawara Tech -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <span class="project-badge live">🟢 Live</span>
+          <div class="project-links">
+            <a href="https://www.jawaratech.com" target="_blank" class="project-link">↗ Visit</a>
+          </div>
+        </div>
+        <h3 class="project-name">Jawara Technology — E-Commerce Store</h3>
+        <p class="project-desc">A fully live commercial e-commerce platform for a Gambian phone, laptop and accessories retailer. Real customers, real orders, running in production.</p>
+        <ul class="project-features">
+          <li>Product catalogue: Phones, Laptops, Accessories</li>
+          <li>WhatsApp-based checkout (Pay on Delivery)</li>
+          <li>Admin product management with image uploads</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">WhatsApp API</span>
+        </div>
+      </div>
+
+      <!-- Sooninkaa -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <span class="project-badge live">🟢 Live System</span>
+          <div class="project-links">
+            <a href="https://www.sooninkaarasahankaho.online" target="_blank" class="project-link">↗ Visit</a>
+          </div>
+        </div>
+        <h3 class="project-name">Soonin Kaarasahan Kaho Ltd — Business System</h3>
+        <p class="project-desc">A login-protected internal business management system — not a brochure site. Full authentication, role access, and operational business data management.</p>
+        <ul class="project-features">
+          <li>Secure PHP/MySQL login system with role-based access</li>
+          <li>Internal company workflow and records management</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span>
+        </div>
+      </div>
+
+      <!-- Next.js ecommerce -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <span class="project-badge">Dev Project</span>
+          <div class="project-links">
+            <a href="https://github.com/mouglobalenterprise-maker/e-cormerce-development" target="_blank" class="project-link">⌥ GitHub</a>
+          </div>
+        </div>
+        <h3 class="project-name">Next.js Full-Stack E-Commerce Platform</h3>
+        <p class="project-desc">Modern e-commerce application using Next.js App Router with TypeScript (95% of codebase), Prisma ORM, and Tailwind CSS.</p>
+        <ul class="project-features">
+          <li>Server components, API routes, type-safe DB access</li>
+          <li>Scalable architecture and responsive UI</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">Next.js</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Prisma</span><span class="tech-tag">Tailwind</span>
+        </div>
+      </div>
+
+      <!-- ML -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <span class="project-badge ml">🧠 ML Portfolio</span>
+          <div class="project-links">
+            <a href="https://github.com/mouglobalenterprise-maker/machine-learning-projects" target="_blank" class="project-link">⌥ GitHub</a>
+          </div>
+        </div>
+        <h3 class="project-name">ML/AI Data Analytics Portfolio</h3>
+        <p class="project-desc">Active and growing Python ML portfolio targeting SmartBiz Gambia AI — health risk prediction, loan scoring, and revenue forecasting.</p>
+        <ul class="project-features">
+          <li>8 completed projects: health risk, sales analytics, student classifier, salary analyser</li>
+          <li>NumPy, Pandas, Scikit-learn — data cleaning, analysis, predictive modelling</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span><span class="tech-tag">NumPy</span><span class="tech-tag">Pandas</span><span class="tech-tag">Scikit-learn</span>
+        </div>
+      </div>
+
+      <!-- King Gospel -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <span class="project-badge live">🟢 Live</span>
+          <div class="project-links">
+            <a href="https://www.kinggosplecenter.icu" target="_blank" class="project-link">↗ Visit</a>
+          </div>
+        </div>
+        <h3 class="project-name">King Gospel Center — NGO Website</h3>
+        <p class="project-desc">Full organisational website for a Gambian non-profit covering Youth Empowerment, Food Bank, and Children Education Support programs.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span>
+        </div>
+      </div>
+
+      <!-- Price Manager -->
+      <div class="project-card reveal">
+        <div class="project-top">
+          <span class="project-badge">Business Tool</span>
+          <div class="project-links">
+            <a href="https://github.com/mouglobalenterprise-maker/Price_list-display-system" target="_blank" class="project-link">⌥ GitHub</a>
+          </div>
+        </div>
+        <h3 class="project-name">Phone Store Price & Inventory Manager</h3>
+        <p class="project-desc">Admin-controlled product listing and dynamic price display system for a Gambian phone retailer with full CRUD and real-time search.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">JavaScript</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label reveal">Work History</div>
+    <h2 class="section-title reveal">Professional Experience</h2>
+    <p class="section-sub reveal">9+ years across development, education, and technical support.</p>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Lecturer — Software Development & Database Management (Full-Time)</div>
+            <div class="timeline-period">2024 – Present</div>
+          </div>
+          <div class="timeline-org">St. Stephen Institute of Technology, Management, Professional and Technical Studies — The Gambia</div>
+          <ul class="timeline-bullets">
+            <li>Deliver full-time undergraduate courses in Software Development, Database Management, Python, and ICT</li>
+            <li>Built and maintain the institution's complete digital infrastructure: official website + EduManage Pro ERP portal</li>
+            <li>Design syllabi, lab sessions, assessments, and ML/AI bootcamp handouts (NumPy & Pandas)</li>
+            <li>Mentor students on final-year projects, career paths, and real-world software development</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">ICT Teacher</div>
+            <div class="timeline-period">Aug 2024 – Present</div>
+          </div>
+          <div class="timeline-org">Grace Bilingual School — The Gambia</div>
+          <ul class="timeline-bullets">
+            <li>Teach ICT and introductory coding; design curriculum aligned to national outcomes</li>
+            <li>Mentor students in digital literacy and foundational programming</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Freelance Full-Stack Developer & Web Consultant</div>
+            <div class="timeline-period">2019 – Present</div>
+          </div>
+          <div class="timeline-org">Self-Employed — The Gambia & Remote</div>
+          <ul class="timeline-bullets">
+            <li>Design, build, and deploy custom web systems for clients: e-commerce, ERPs, NGO sites, business tools</li>
+            <li>Manage full project lifecycle: requirements, architecture, development, deployment, client training</li>
+            <li>Leverage AI tools (Claude, ChatGPT, GitHub Copilot) to accelerate delivery and improve quality</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">IT Developer (NYSC)</div>
+            <div class="timeline-period">2023 – 2024</div>
+          </div>
+          <div class="timeline-org">Oyo State Ministry of Health — Nigeria</div>
+          <ul class="timeline-bullets">
+            <li>Built health records management software to digitise patient data workflows</li>
+            <li>Maintained and optimised MySQL databases for research and administrative units</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Customer Support & IT Officer</div>
+            <div class="timeline-period">2021 – 2023</div>
+          </div>
+          <div class="timeline-org">Super Computers / CSC Support — Cyprus</div>
+          <ul class="timeline-bullets">
+            <li>Remote technical support, client troubleshooting, hardware/software maintenance</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label reveal">Academic Background</div>
+    <h2 class="section-title reveal">Education</h2>
+    <p class="section-sub reveal">International academic credentials backed by real-world delivery.</p>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree-level">Postgraduate</div>
+        <div class="edu-degree">Master of Science</div>
+        <div class="edu-field">Software Engineering</div>
+        <div class="edu-school">Bahcesehir Cyprus University — Cyprus</div>
+        <div class="edu-period">2021 – 2023</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree-level">Undergraduate</div>
+        <div class="edu-degree">Bachelor of Science</div>
+        <div class="edu-field">Computer Science</div>
+        <div class="edu-school">University of Benin — Nigeria</div>
+        <div class="edu-period">2015 – 2019</div>
+        <div class="edu-gpa">Second Class Upper · GPA 3.49 / 5.0</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree-level">Secondary</div>
+        <div class="edu-degree">WAEC Certificate</div>
+        <div class="edu-field">West African Senior School Certificate</div>
+        <div class="edu-school">Jesus the Rock College — Nigeria</div>
+        <div class="edu-period">2014</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal" style="color:var(--teal)">Get In Touch</div>
+    <h2 class="section-title reveal">Let's Work Together</h2>
+    <p class="section-sub reveal">Open to freelance projects, remote developer roles, and EdTech/ML opportunities.</p>
+    <div class="contact-grid">
+      <div class="contact-items reveal">
+        <a href="mailto:salawu152@gmail.com" class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">salawu152@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+2203817485" class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">+220 3817485 / +220 6757710</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/olanrewaju-salawudeen-370025199" target="_blank" class="contact-item">
+          <div class="contact-item-icon">💼</div>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-value">Olanrewaju Salawudeen</div>
+          </div>
+        </a>
+        <a href="https://github.com/mouglobalenterprise-maker" target="_blank" class="contact-item">
+          <div class="contact-item-icon">⌥</div>
+          <div>
+            <div class="contact-item-label">GitHub</div>
+            <div class="contact-item-value">mouglobalenterprise-maker</div>
+          </div>
+        </a>
+      </div>
+      <div class="contact-message reveal">
+        <h3>Live Portfolio Sites</h3>
+        <p>Here are some of the systems and websites I've built and currently maintain for clients across The Gambia.</p>
+        <div class="contact-sites">
+          <a href="https://www.ststepheninstitute.com" target="_blank" class="contact-site">↗ ststepheninstitute.com</a>
+          <a href="https://www.jawaratech.com" target="_blank" class="contact-site">↗ jawaratech.com</a>
+          <a href="https://www.sooninkaarasahankaho.online" target="_blank" class="contact-site">↗ sooninkaarasahankaho.online</a>
+          <a href="https://www.kinggosplecenter.icu" target="_blank" class="contact-site">↗ kinggosplecenter.icu</a>
+          <a href="https://github.com/mouglobalenterprise-maker" target="_blank" class="contact-site">⌥ GitHub Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Salawudeen Olanrewaju Sakiru &nbsp;·&nbsp; Built with pure HTML/CSS/JS &nbsp;·&nbsp;
+  <a href="https://github.com/mouglobalenterprise-maker" target="_blank">GitHub</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/olanrewaju-salawudeen-370025199" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+
+<script>
+  // Mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navAs    = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navAs.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--teal)' : '';
+    });
+  });
+</script>
+</body>
+</html>
